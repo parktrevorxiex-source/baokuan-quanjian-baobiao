@@ -1,50 +1,471 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>爆款全检报表</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f0f2f5;color:#4b5c6d;font:13px 'Microsoft YaHei',Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:flex;min-height:100vh}.sidebar{width:220px;flex:none;background:#00899e;color:white}.logo{font-size:24px;font-weight:bold;padding:18px 22px}.side-search{margin:0 18px 14px;padding:8px 12px;background:#fff;color:#9aa8b3;border-radius:3px}.nav{padding:12px 22px;font-size:14px}.nav.active{background:#4cafbc}.subnav{background:#007e90;padding:8px 0 8px 42px;line-height:34px}.subnav strong{display:block;background:#006d7d;margin-left:-10px;padding-left:10px}.workspace{flex:1;min-width:0}.topbar{height:36px;background:#fff;text-align:right;padding:10px 18px;color:#9cabb9;font-size:12px}.tabs{height:40px;background:#eef2f4;padding:5px 10px}.tab{display:inline-block;background:white;border:1px solid #d7e0e7;border-radius:4px;padding:7px 14px}.tab.current{border-color:#008da3;color:#008da3}.crumb{background:white;margin:4px 4px 3px;border-left:4px solid #008c9e;padding:9px}.blue,.link{color:#008da3}.link{cursor:pointer}.right{float:right}.filters,.bar,.page,.notice{background:#fff;margin:4px;padding:10px}.filters{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.filters input,.filters select,.field input,.field select,.field textarea{height:30px;border:1px solid #d1dbe7;border-radius:3px;color:#536a7e;padding:0 9px;background:#fff}.filters input{width:180px}.filters select{min-width:120px}.btn{height:30px;padding:0 15px;border:1px solid #8fc7cf;border-radius:3px;color:#008da3;background:#eaf8fa}.btn.primary{background:#008ea1;color:white;border-color:#008ea1}.btn.orange{background:#ff8d00;color:white;border-color:#ff8d00}.btn.plain{background:#fff;border-color:#d1dbe7;color:#607487}.bar{display:flex;gap:7px;align-items:center}.bar .spacer{flex:1}.notice{background:#fff9eb;border:1px solid #f5dfaa;color:#98702a;line-height:1.8}.summary{display:flex;gap:8px;margin:4px}.stat{background:white;flex:1;padding:13px 16px;border-left:3px solid #b8dfe4}.stat b{font-size:21px;color:#344f60;margin-right:6px}.stat small{display:block;color:#93a1ad;margin-top:5px}.stat.risk{border-color:#ef9b88}.stat.risk b{color:#d9534f}.page{padding:0 6px 12px}.list-tabs{display:flex;border-bottom:1px solid #dbe5eb;gap:22px;padding:0 8px}.list-tabs button{border:0;background:none;padding:13px 5px;color:#718597}.list-tabs button.active{color:#008da3;border-bottom:2px solid #008da3;font-weight:bold}.pagination{text-align:right;padding:10px 3px;color:#82919d}.tablebox{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{border:1px solid #ced9e6;text-align:left;padding:8px}th{height:36px;background:#e7edf4;color:#52677b;font-size:12px}td{height:62px;font-size:12px}tr:nth-child(even) td{background:#fafcfd}.tablebox table{min-width:1510px}.product{font-weight:normal;color:inherit}.risk-icon{display:inline-flex;vertical-align:middle;margin-left:4px;cursor:help}.muted{color:#97a5b0}.tag{display:inline-block;font-size:11px;padding:2px 6px;border-radius:3px;margin:3px 4px 0 0}.hot{background:#fff1df;color:#dd8500;border:1px solid #ffe0ad}.risk-tag{background:#fff0ee;color:#df5550;border:1px solid #ffd0cb}.manual{background:#e9f5fd;color:#3888ae}.status{color:#31a46b}.history{color:#8796a2}.overlay{display:none;position:fixed;inset:0;background:#0006;align-items:center;justify-content:center;z-index:5;padding:20px}.overlay.show{display:flex}.dialog{background:#fff;width:720px;max-width:100%;max-height:90vh;overflow:auto;border-radius:4px;box-shadow:0 12px 35px #0003}.dialog.wide{width:980px}.dialog-head{font-size:17px;color:#354958;padding:17px 20px;border-bottom:1px solid #e2e9ee}.close{float:right;color:#99a5af;cursor:pointer;font-size:20px}.dialog-body{padding:18px 20px;line-height:1.7}.dialog-foot{padding:12px 20px;border-top:1px solid #e2e9ee;text-align:right}.dialog-foot button{margin-left:6px}.field{display:flex;align-items:center;gap:10px;margin:13px 0}.field label{width:110px;text-align:right;flex:none}.field input,.field select,.field textarea{width:260px}.field textarea{height:65px;padding:7px;resize:vertical}.hint{color:#9ba8b3;font-size:12px}.section-title{font-weight:bold;color:#355365;border-left:3px solid #008da3;padding-left:8px;margin:20px 0 10px}.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#f6f9fa;padding:14px}.info-grid span{display:block;color:#94a2ad;font-size:12px}.info-grid b{display:block;color:#40596a;margin-top:4px}.detail-table{width:100%;white-space:normal}.detail-table td,.detail-table th{height:auto}.warn{background:#fff5ec;border:1px solid #ffd4a7;color:#b66d14;padding:12px;margin-bottom:12px}.steps{display:flex;justify-content:space-around;color:#008da3;border-bottom:1px solid #dbe5eb;padding:12px}.scene{border:1px solid #d5e1e8;padding:16px;background:#fafcfd}.scene h3{margin:0 0 12px;color:#40576a}.scene-row{padding:10px 0;border-bottom:1px solid #e4ebef}.bigsku{font-size:22px;color:#d94f4f;font-weight:bold}.toast{display:none;position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#e7f7ef;color:#258c5a;padding:10px 20px;border:1px solid #b9e9cf;border-radius:4px;z-index:10}.empty{text-align:center;color:#aab5be;height:100px}@media(max-width:800px){.sidebar{width:150px}.logo{font-size:18px}.nav{padding:10px}.subnav{padding-left:20px}.summary{flex-wrap:wrap}.stat{min-width:45%}.info-grid{grid-template-columns:repeat(2,1fr)}}
 .tablebox th:last-child,.tablebox td:last-child{position:sticky;right:0;z-index:1;box-shadow:-6px 0 8px -4px rgba(0,0,0,.22)}.tablebox th:last-child{background:#e7edf4;z-index:2}.tablebox th:last-child,.tablebox td:last-child{width:1%;min-width:0;white-space:nowrap}.tablebox td:last-child{background:#fff}.tablebox tr:nth-child(even) td:last-child{background:#fafcfd}.sort-btn{border:0;background:none;color:inherit;padding:0;white-space:nowrap}.sort-arrow{color:#98aabb;margin-left:4px}.sort-btn.active .sort-arrow{color:#008da3}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600}.btn-icon{width:15px;height:15px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tablebox table{border-collapse:separate;border-spacing:0}.tablebox th:last-child,.tablebox td:last-child{box-shadow:none}.tablebox th:last-child::before,.tablebox td:last-child::before{content:"";position:absolute;left:-10px;top:-1px;bottom:-1px;width:10px;background:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,.025) 45%,rgba(0,0,0,.09) 100%);pointer-events:none;z-index:3}table{border-collapse:separate;border-spacing:0;border-top:1px solid #dbe3ea;border-left:1px solid #dbe3ea}th,td{border:0;border-right:1px solid #dbe3ea;border-bottom:1px solid #dbe3ea}.tablebox table{border-collapse:separate;border-spacing:0}.tablebox .detail-table{min-width:0}</style></head><body><div class="shell"><aside class="sidebar"><div class="logo">◇ 仓储系统</div><div class="side-search">搜索菜单　⌕</div><div class="nav">⌂　首页</div><div class="nav">▣　系统设置　⌄</div><div class="nav">▤　库存管理　⌄</div><div class="nav">⇥　入库管理　⌄</div><div class="nav">⇤　出库管理　⌄</div><div class="nav">▧　调拨管理　⌄</div><div class="nav active">▣　数据中心　⌄</div><div class="subnav">仓储<strong>爆款全检报表</strong></div><div class="nav">◎　策略中心　⌄</div></aside><main class="workspace"><div class="topbar">⚙　管理员</div><div class="tabs">☰　<span class="tab">⌂ 首页</span>　<span class="tab current">爆款全检报表　×</span></div><div class="crumb">数据中心　&gt;　仓储　&gt;　<span class="blue">爆款全检报表</span></div>
-<div class="page" style="padding:0 6px"><div class="list-tabs"><button class="active" data-tab="当前">全检产品</button><button data-tab="已移出">已归档</button></div></div><div class="filters"><select id="warehouse"><option value="">全部仓库</option><option selected>惠州B仓库</option><option>海外仓惠州集货仓库</option><option>FBA精铺惠州集货仓</option></select><input id="keyword" placeholder="产品编码 / 产品名称"><select id="source"><option value="">全部来源</option><option>系统</option><option>手动添加</option></select><select id="riskFilter" aria-label="是否高风险"><option value="">是否高风险</option><option value="是">是</option><option value="否">否</option></select><button class="btn primary" id="search">搜索</button><button class="btn" id="reset">清空</button></div>
+.tablebox table{border-collapse:separate;border-spacing:0}.tablebox th:last-child,.tablebox td:last-child{box-shadow:none}.tablebox th:last-child::before,.tablebox td:last-child::before{content:"";position:absolute;left:-10px;top:-1px;bottom:-1px;width:10px;background:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,.025) 45%,rgba(0,0,0,.09) 100%);pointer-events:none;z-index:3}table{border-collapse:separate;border-spacing:0;border-top:1px solid #dbe3ea;border-left:1px solid #dbe3ea}th,td{border:0;border-right:1px solid #dbe3ea;border-bottom:1px solid #dbe3ea}.tablebox table{border-collapse:separate;border-spacing:0}.tablebox .detail-table{min-width:0}</style><style>
+#qc-rounds-demo{padding:0;container-type:inline-size;width:960px;max-width:96vw;max-height:94vh;border:0;border-radius:6px;color-scheme:light}
+#qc-rounds-demo .qc-surface{
+  --sheet:light-dark(#fff,#17232c);--ink:light-dark(#203848,#e4eef4);--note:light-dark(#5d7384,#adc0ce);--rule:light-dark(#dce6ec,#374b56);
+  --brand:light-dark(#007f91,#64d7df);--wash:light-dark(#ecf9fa,#17373e);--tint:light-dark(#f4f8fa,#202f3a);
+  --complaints:light-dark(#007c89,#5fd8dc);
+  --curve:light-dark(#bd6019,#fbab66);--monthly:light-dark(#376bbd,#8bb9ff);--weekly:light-dark(#7655ab,#c8aafa);
+  --guide:light-dark(#7ab9be,#4d8a91);
+  --good:light-dark(#168258,#66dbab);--bad:light-dark(#c2453e,#ff918c);
+  width:100%;min-width:0;border:1px solid var(--rule);border-radius:6px;color:var(--ink);background:var(--sheet);
+  font:13px/1.5 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",Arial,sans-serif;font-variant-numeric:tabular-nums;
+  box-shadow:0 3px 12px light-dark(#23415310,#0002)
+}
+#qc-rounds-demo *{box-sizing:border-box}
+#qc-rounds-demo [hidden]{display:none!important}
+#qc-rounds-demo :is(button,select){font:inherit;cursor:pointer;color:inherit}
+#qc-rounds-demo button{border:0;padding:0;background:transparent}
+#qc-rounds-demo button:hover{color:var(--brand)}
+#qc-rounds-demo .qhead,#qc-rounds-demo .qtools,#qc-rounds-demo .qmetric{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px 14px}
+#qc-rounds-demo .qhead{padding:13px 18px;border-bottom:1px solid var(--rule)}
+#qc-rounds-demo .qtitle{font-weight:600;font-size:17px;line-height:1.5;margin:0}
+
+
+#qc-rounds-demo .qinner{padding:15px 18px 14px}
+
+
+#qc-rounds-demo .qsub{font-size:12px;color:var(--note)}
+#qc-rounds-demo .qmuted{color:var(--note)}
+
+#qc-rounds-demo .qtools{padding:0 0 13px;margin:12px 0 14px;border-bottom:1px solid var(--rule);gap:4px 12px}
+#qc-rounds-demo .qselect{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12px}
+#qc-rounds-demo .qselect select{border:1px solid var(--rule);border-radius:4px;background:var(--sheet);color:var(--ink);padding:5px 7px;min-height:31px}
+#qc-rounds-demo .qselect label{display:flex;align-items:center;gap:8px}
+#qc-rounds-demo .qselect .qtoward{display:inline-flex;gap:9px;align-items:center}
+#qc-rounds-demo .qselect svg{width:16px;height:14px}
+#qc-rounds-demo .qtools{justify-content:flex-start}
+#qc-rounds-demo .qmetric{padding:0 0 3px;gap:9px 12px;display:grid;grid-template-columns:1fr 1.08fr}
+#qc-rounds-demo .qseries{display:flex;align-items:baseline;justify-content:flex-start;gap:4px 12px;flex-wrap:wrap}
+#qc-rounds-demo .qseries h3{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:20px;font-weight:600;margin:0;color:var(--ink)}
+#qc-rounds-demo .qseries svg{width:19px;height:14px;flex:none}
+#qc-rounds-demo .qdelta{font-size:12px;display:flex;align-items:baseline;gap:8px;color:var(--note);white-space:nowrap}
+#qc-rounds-demo .qdelta strong{font-weight:600;font-size:13px;color:var(--ink)}
+#qc-rounds-demo .qdelta .qbetter{color:var(--good)}
+#qc-rounds-demo .qdelta .qworse{color:var(--bad)}
+#qc-rounds-demo #qc-trends{position:relative}
+#qc-rounds-demo .qgraph{height:169px;position:relative;min-width:0}
+#qc-rounds-demo .qgraph .qnode{position:absolute;border-radius:5px;display:block;cursor:help;background:transparent;touch-action:manipulation}
+#qc-rounds-demo .qgraph .qring{opacity:0}
+#qc-rounds-demo .qgraph .qinspected .qring{opacity:.2}
+#qc-rounds-demo .qgraph .qinspected text{font-weight:bold}
+#qc-rounds-demo .qtip{position:absolute;z-index:5;width:215px;max-width:calc(100% - 16px);padding:11px 13px 9px;background:var(--sheet);color:var(--ink);border:1px solid var(--rule);border-radius:6px;pointer-events:none;box-shadow:0 4px 17px light-dark(#233d5630,#0007);font-size:12px}
+#qc-rounds-demo .qtiphead,#qc-rounds-demo .qtiprow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#qc-rounds-demo .qtiphead{padding-bottom:8px;border-bottom:1px solid var(--rule);margin-bottom:4px}
+#qc-rounds-demo .qtiphead strong{font-size:13px;font-weight:600}
+#qc-rounds-demo .qtiphead time{color:var(--note);font-size:12px}
+#qc-rounds-demo .qtiprow{line-height:22px}
+#qc-rounds-demo .qtiprow span{display:inline-flex;align-items:center;gap:6px}
+#qc-rounds-demo .qtiprow strong{font-size:13px;font-weight:600}
+#qc-rounds-demo .qtiprow svg{width:16px;height:12px}
+#qc-rounds-demo .qchart+.qchart{border-top:1px solid var(--rule);margin-top:14px;padding-top:14px}
+#qc-rounds-demo .qchart+.qchart .qgraph{height:148px}
+#qc-rounds-demo .qgraph svg{display:block;overflow:visible}
+#qc-rounds-demo .qgraph text{font:12px Arial,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+#qc-rounds-demo .qgraph text.qaxis{font-size:11px}
+#qc-rounds-demo .qgraph text.qem,#qc-rounds-demo .qgraph .qactive text{font-weight:bold}
+#qc-rounds-demo .qgraph .qbase{opacity:0}
+#qc-rounds-demo .qgraph .qbase.qactive{opacity:1}
+#qc-rounds-demo .qaxisrow{display:grid;align-items:start}
+#qc-rounds-demo .qperiod{font-size:12px;line-height:18px;min-width:0;min-height:44px;display:flex;align-items:center;flex-direction:column;padding:4px 0 5px;border-radius:0 0 4px 4px}
+#qc-rounds-demo .qperiod small{font-size:11px;font-weight:400;color:var(--note)}
+#qc-rounds-demo .qaxisrow .qactive{font-weight:600;background:var(--wash);color:var(--brand)}
+#qc-rounds-demo .qaxisrow .qcurrent{background:var(--tint);color:var(--ink);font-weight:600}
+#qc-rounds-demo .qsr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#qc-rounds-demo .qlist{display:grid;grid-template-columns:1.45fr 1.15fr .6fr 1fr 1.05fr;align-items:center;gap:6px 9px;padding:12px;border-bottom:1px solid var(--rule);font-size:12px}
+#qc-rounds-demo .qthead{background:var(--tint);font-weight:600;padding-block:8px}
+#qc-rounds-demo .qactions{display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px}
+#qc-rounds-demo .qactions button{color:var(--brand);font-size:12px;white-space:nowrap;min-height:30px}
+#qc-rounds-demo .qactions button:last-child{font-weight:600}
+#qc-rounds-demo .qactions button:hover{text-decoration:underline}
+#qc-rounds-demo .qdetail{padding:7px 12px 14px;background:var(--tint)}
+#qc-rounds-demo .qdetail table{border-collapse:collapse;width:100%;font-size:12px}
+#qc-rounds-demo .qdetail :is(th,td){padding:6px;text-align:right;border-bottom:1px solid var(--rule);font-weight:400}
+#qc-rounds-demo .qdetail th{color:var(--note)}
+#qc-rounds-demo .qdetail :is(th,td):first-child{text-align:left}
+#qc-rounds-demo .qgroup{overflow-wrap:anywhere}
+#qc-rounds-demo .qgroup:last-child .qlist{border:0}
+#qc-rounds-demo .qitem{font-weight:600;display:block}
+#qc-rounds-demo .qtiny{font-size:11px;color:var(--note);display:none}
+@container(max-width:680px){
+ #qc-rounds-demo .qseries{flex-direction:column;gap:1px}
+ #qc-rounds-demo .qhead{padding:10px 12px}
+ #qc-rounds-demo .qinner{padding:13px 11px}
+ 
+ #qc-rounds-demo .qthead{display:none}
+ #qc-rounds-demo .qlist{grid-template-columns:1fr auto;gap:5px 10px}
+ #qc-rounds-demo .qtiny{display:inline}
+ #qc-rounds-demo .qactions{grid-column:1/-1;justify-content:flex-end}
+ #qc-rounds-demo .qdetail{padding-inline:5px}
+ #qc-rounds-demo .qdetail :is(th,td){padding:6px 2px;font-size:11px}
+}
+@container(max-width:510px){
+ 
+ #qc-rounds-demo .qtools{margin:8px 0 10px;padding-bottom:9px}
+ 
+ #qc-rounds-demo .qperiod{font-size:11px}
+ #qc-rounds-demo .qperiod small{font-family:Arial,sans-serif}
+ #qc-rounds-demo .qgraph text{font-size:11px}
+ #qc-rounds-demo .qtitle{font-size:15px}
+ #qc-rounds-demo .qinner{padding-inline:8px}
+ #qc-rounds-demo .qdelta{gap:1px 7px;flex-wrap:wrap}
+ #qc-rounds-demo .qseries h3{font-size:12px;gap:4px}
+ #qc-rounds-demo .qdelta strong{font-size:12px}
+ #qc-rounds-demo .qmetric{gap:8px;align-items:start}
+ #qc-rounds-demo .qgraph{height:143px}
+ #qc-rounds-demo .qchart+.qchart .qgraph{height:130px}
+}
+@container(max-width:395px){
+ #qc-rounds-demo .qdelta{flex-direction:column}
+ #qc-rounds-demo .qselect{column-gap:6px}
+ #qc-rounds-demo .qselect .qtoward{gap:5px}
+ #qc-rounds-demo .qselect select{padding-inline:2px}
+ #qc-rounds-demo .qselect .qtoward svg{width:12px}
+}
+@media(pointer:coarse){
+ #qc-rounds-demo :is(.qtools select,.qactions button,.qhead .qclose){min-height:44px}
+}
+
+#qc-rounds-demo::backdrop{background:#0006}
+#qc-rounds-demo .pager{display:flex;justify-content:center;gap:18px;align-items:center;padding-top:12px;color:var(--note)}
+#qc-rounds-demo .pager button{color:var(--brand)}
+#qc-rounds-demo .pager button:disabled{color:#9aa9b3;cursor:default}
+.tablebox [data-compare]{color:#008da3}.tablebox .detail-table td:last-child,.tablebox .detail-table th:last-child{position:static;width:auto}
+.tablebox .detail-table :is(td,th):last-child::before{display:none}
+.archive-toggle,#qc-rounds-demo .qclose{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;background:transparent;cursor:pointer;padding:0;border:0;border-radius:4px}
+.archive-toggle{width:28px;height:28px;margin-right:5px;color:#00869a}
+.archive-toggle[aria-expanded=true] svg{transform:rotate(90deg)}
+#qc-rounds-demo .qsku{color:var(--brand);margin-left:7px;font-weight:600}
+#qc-rounds-demo .qclose{width:32px;height:32px;color:#526471}
+.archive-toggle:hover,#qc-rounds-demo .qclose:hover{background:#e5f6f8;color:#00798d}
+#qc-rounds-demo .qtools{margin-top:0;justify-content:space-between}
+.dialog:has(.archive-note){width:454px;border-radius:7px;box-shadow:0 5px 22px #193d551f}
+.dialog:has(.archive-note) .dialog-head{padding:23px 24px 0;border:0;font-weight:600;display:flex;justify-content:space-between;gap:10px;overflow-wrap:anywhere}
+.archive-sku{color:#00899c}
+.dialog:has(.archive-note) .dialog-body{padding:12px 24px 24px}
+.archive-note{margin:0;color:#536b7b;font-size:14px}
+.dialog:has(.archive-note) .dialog-foot{padding:0 24px 22px;border:0}
+.dialog:has(.archive-note) .btn:not(.primary){background:#fff;color:#506879;border-color:#ccd9df}
+.date-filter{display:flex;gap:7px;align-items:center;color:#536a7e;flex-wrap:wrap}
+.filters .date-filter input{width:142px;font:inherit;padding:0 7px}
+.filters #dateType{min-width:99px}
+</style></head><body><dialog id="qc-rounds-demo" aria-label="改善对比"><section id="qc-trends" class="qc-surface"></section></dialog><div class="shell"><aside class="sidebar"><div class="logo">◇ 仓储系统</div><div class="side-search">搜索菜单　⌕</div><div class="nav">⌂　首页</div><div class="nav">▣　系统设置　⌄</div><div class="nav">▤　库存管理　⌄</div><div class="nav">⇥　入库管理　⌄</div><div class="nav">⇤　出库管理　⌄</div><div class="nav">▧　调拨管理　⌄</div><div class="nav active">▣　数据中心　⌄</div><div class="subnav">仓储<strong>爆款全检报表</strong></div><div class="nav">◎　策略中心　⌄</div></aside><main class="workspace"><div class="topbar">⚙　管理员</div><div class="tabs">☰　<span class="tab">⌂ 首页</span>　<span class="tab current">爆款全检报表　×</span></div><div class="crumb">数据中心　&gt;　仓储　&gt;　<span class="blue">爆款全检报表</span></div>
+<div class="page" style="padding:0 6px"><div class="list-tabs"><button class="active" data-tab="当前">全检产品</button><button data-tab="已移出">已归档</button></div></div><div class="filters"><select id="warehouse"><option selected>惠州B仓库</option></select><input id="keyword" placeholder="产品编码"><select id="source"><option value="">全部来源</option><option>系统</option><option>手动添加</option></select><select id="riskFilter" aria-label="是否高风险"><option value="">是否高风险</option><option value="是">是</option><option value="否">否</option></select><div class="date-filter"><select id="dateType" aria-label="时间类型"><option value="updated">更新时间</option><option value="entered">创建时间</option></select><span id="archiveTime" hidden>最近归档时间</span><input type="date" id="dateFrom" aria-label="开始日期"><span>至</span><input type="date" id="dateTo" aria-label="结束日期"></div><button class="btn primary" id="search">搜索</button><button class="btn" id="reset">清空</button></div>
 <div class="bar" id="actionBar"><button class="btn primary" id="add"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>添加</button><button class="btn" id="rules"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.6 2.5 2 .8 2.2-1.3 2.8 2.8-1.3 2.2.8 2L23 11v3l-2.5.6-.8 2 1.3 2.2-2.8 2.8-2.2-1.3-2 .8L14 23h-4l-.6-2.5-2-.8-2.2 1.3-2.8-2.8 1.3-2.2-.8-2L1 14v-3l2.5-.6.8-2L3 6.2l2.8-2.8L8 4.7l2-.8z"/><circle cx="12" cy="12.5" r="3.2"/></svg>判定规则</button></div>
-<div class="page"><div id="snapshotTip" style="display:none;background:#f1f8fa;color:#557c87;padding:10px;margin:8px 0">按仓库和产品汇总归档记录，展开可查看每轮归档快照及改善对比。</div><div class="pagination">共 <b id="count">0</b> 条　　20 条/页　　‹　<span class="blue">1</span>　›</div><div class="tablebox"><table><thead><tr><th>产品编码</th><th>产品名称</th><th><button class="sort-btn" data-sort="complaints">近30天客诉 <span class="sort-arrow">↕</span></button></th><th><button class="sort-btn" data-sort="rate">质量退款率 <span class="sort-arrow">↕</span></button></th><th><button class="sort-btn" data-sort="month">近30天销量 <span class="sort-arrow">↕</span></button></th><th><button class="sort-btn" data-sort="week">近7天销量 <span class="sort-arrow">↕</span></button></th><th><button class="sort-btn" data-sort="entered">创建信息 <span class="sort-arrow">↕</span></button></th><th><button class="sort-btn" data-sort="batchCount">质检批次 <span class="sort-arrow">↕</span></button></th><th><button class="sort-btn" data-sort="totalQty">质检总数 <span class="sort-arrow">↕</span></button></th><th>仓库</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div></div></main></div>
+<div class="page"><div class="pagination">共 <b id="count">0</b> 条　　20 条/页　　‹　<span class="blue">1</span>　›</div><div class="tablebox"><table><thead><tr><th>产品编码</th><th>产品名称</th><th><button class="sort-btn" data-sort="complaints">近30天客诉 <span class="sort-arrow">↕</span></button></th><th><button class="sort-btn" data-sort="rate">质量退款率 <span class="sort-arrow">↕</span></button></th><th><button class="sort-btn" data-sort="month">近30天出库量 <span class="sort-arrow">↕</span></button></th><th><button class="sort-btn" data-sort="week">近7天出库量 <span class="sort-arrow">↕</span></button></th><th><button class="sort-btn" data-sort="entered">创建信息 <span class="sort-arrow">↕</span></button></th><th><button class="sort-btn" data-sort="updated">更新信息 <span class="sort-arrow">↕</span></button></th><th><button class="sort-btn" data-sort="batchCount">质检批次 <span class="sort-arrow">↕</span></button></th><th><button class="sort-btn" data-sort="totalQty">质检总数 <span class="sort-arrow">↕</span></button></th><th>仓库</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div></div></main></div>
 <div class="overlay" id="overlay"><div class="dialog" id="dialog"><div class="dialog-head"><span id="title"></span><span class="close" id="close">×</span></div><div class="dialog-body" id="body"></div><div class="dialog-foot" id="foot"></div></div></div><div class="toast" id="toast"></div><script>
 const data=[{warehouse:'惠州B仓库',sku:'I501035043',name:'53电子配件 · 主动冷却套件',problem:'风扇异响、无法启动',complaints:8,refund:'质量退款 6 笔',rate:3.2,month:328,week:76,source:'系统',entered:'2026-11-20 09:30',state:'当前',changed:'2026-11-20 09:30',check:'2026-11-24 14:20',inspector:'刘鹏',qty:120,hot:true,risk:true},{warehouse:'惠州B仓库',sku:'I501108734',name:'52电脑配件 · 显卡延长转接线',problem:'接触不良、外观破损',complaints:6,refund:'质量退款 4 笔',rate:2.4,month:215,week:58,source:'系统',entered:'2026-11-21 10:15',state:'当前',changed:'2026-11-21 10:15',check:'2026-11-23 11:05',inspector:'梁冬梅',qty:80,hot:true,risk:true},{warehouse:'海外仓惠州集货仓库',sku:'I501283111',name:'53电子配件 · 转接模块',problem:'接口松动',complaints:3,refund:'质量退款 2 笔',rate:1.1,month:148,week:55,source:'手动添加',entered:'2026-11-22 16:00',state:'当前',changed:'2026-11-22 16:00',check:'—',inspector:'—',qty:'—',hot:true,risk:false},{warehouse:'惠州B仓库',sku:'I501285841',name:'54工业工具 · 连接件',problem:'尺寸不符',complaints:2,refund:'质量退款 1 笔',rate:0.8,month:96,week:32,source:'系统',entered:'2026-10-05 10:00',state:'已移出',changed:'2026-11-18 09:00',check:'2026-11-10 15:20',inspector:'陈明',qty:60,hot:false,risk:false}];
-let tab='当前',threshold={month:100,week:50,complaints:5,rate:2};const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tab='当前',threshold={month:100,week:50,complaints:5,rate:2,days:3};const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function dayAt(offset,base=new Date()){
+ const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+offset)
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+function defaultRange(){const today=new Date();return {key:'updated',from:dayAt(-14,today),to:dayAt(0,today)}}
+const ranges={'当前':defaultRange(),'已移出':defaultRange()}
+function showRange(){
+ const r=ranges[tab],archive=tab==='已移出'
+ $('dateType').hidden=archive;$('archiveTime').hidden=!archive
+ $('dateType').value=r.key;$('dateFrom').value=r.from;$('dateTo').value=r.to
+}
+function inRange(value){
+ const {from,to}=ranges[tab],day=value?.slice(0,10)
+ if(!from&&!to)return true
+ return !!day&&(!from||day>=from)&&(!to||day<=to)
+}
+function queryList(){
+ const from=$('dateFrom'),to=$('dateTo')
+ if(!from.reportValidity()||!to.reportValidity())return
+ if(from.value&&to.value&&from.value>to.value){toast('开始日期不能晚于结束日期');return}
+ ranges[tab]={key:$('dateType').value,from:from.value,to:to.value}
+ render()
+}
+showRange()
 data[0].batches=[{batch:'R2611196658',qty:120,inspector:'刘鹏'},{batch:'R2611156210',qty:80,inspector:'陈明'},{batch:'R2611104892',qty:60,inspector:'梁冬梅'}];data[1].batches=[{batch:'R2611213408',qty:80,inspector:'梁冬梅'}];data[2].batches=[];data[3].batches=[{batch:'R2611082651',qty:60,inspector:'陈明'}];
-data.push({warehouse:'惠州B仓库',sku:'I501277102',name:'厨房工具套装',problem:'包装破损',complaints:2,refund:'质量退款 1 笔',rate:0.8,month:160,week:54,source:'系统',entered:'2026-11-23 10:00',state:'当前',changed:'2026-11-23 10:00',check:'—',inspector:'—',qty:'—',hot:true,risk:false,batches:[]});data.forEach((x,i)=>{x.complaintRate=[2.44,2.79,2.03,2.08,1.25][i];x.refundRate=[1.83,1.86,1.35,1.04,0.63][i];x.refundCount=Number((x.refund.match(/\d+/)||[])[0])||0});let sortKey='',sortDirection=1;
+data.push({warehouse:'惠州B仓库',sku:'I501277102',name:'厨房工具套装',problem:'包装破损',complaints:2,refund:'质量退款 1 笔',rate:0.8,month:160,week:54,source:'系统',entered:'2026-11-23 10:00',state:'当前',changed:'2026-11-23 10:00',check:'—',inspector:'—',qty:'—',hot:true,risk:false,batches:[]});function applySystemUpdate(row,metrics,completedAt){
+ if(row.state!=='当前'||!completedAt||!metrics)return;
+ Object.assign(row,metrics,{updated:completedAt});
+}
+// 原型用一次已完成的系统同步初始化当前记录，查询和排序不改变更新时间。
+data.forEach(x=>applySystemUpdate(x,{month:x.month,week:x.week,complaints:x.complaints,rate:x.rate},'2026-11-25 09:00'));
+data.forEach((x,i)=>{x.complaintRate=[2.44,2.79,2.03,2.08,1.25][i];x.refundRate=[1.83,1.86,1.35,1.04,0.63][i];x.refundCount=Number((x.refund.match(/\d+/)||[])[0])||0});let sortKey='',sortDirection=1;
 function sortValue(x,key){if(key==='batchCount')return (x.batches||[]).length;if(key==='totalQty')return (x.batches||[]).reduce((n,b)=>n+b.qty,0);return x[key]??null}
-function improvementStatus(x){let c=x.currentMetrics;if(!c||x.complaints==null||x.rate==null||c.complaints==null||c.rate==null)return '待判断';return c.complaints<=x.complaints&&c.rate<=x.rate&&(c.complaints<x.complaints||c.rate<x.rate)?'是':'否'} function render(){$('riskFilter').style.display=tab==='当前'?'':'none';$('actionBar').style.display=tab==='当前'?'flex':'none';let q=$('keyword').value.trim().toLowerCase(),s=$('source').value,w=$('warehouse').value;let filtered=data.map((x,i)=>({x,i})).filter(({x})=>x.state===tab&&(!q||(x.sku+x.name).toLowerCase().includes(q))&&(!s||x.source===s)&&(!w||x.warehouse===w)&&(tab!=='当前'||!$('riskFilter').value||(x.risk?'是':'否')===$('riskFilter').value));if(sortKey)filtered.sort((a,b)=>{let av=sortValue(a.x,sortKey),bv=sortValue(b.x,sortKey);if(av==null)return bv==null?0:1;if(bv==null)return -1;return (av<bv?-1:av>bv?1:0)*sortDirection});$('snapshotTip').style.display=tab==='已移出'?'block':'none';document.querySelectorAll('[data-sort]').forEach(b=>{let active=b.dataset.sort===sortKey;b.classList.toggle('active',active);b.querySelector('.sort-arrow').textContent=active?(sortDirection===1?'↑':'↓'):'↕';b.parentElement.setAttribute('aria-sort',active?(sortDirection===1?'ascending':'descending'):'none')});$('count').textContent=filtered.length;$('rows').innerHTML=filtered.length?filtered.map(({x,i})=>`<tr><td><span class="product">${esc(x.sku)}</span> ${x.risk?'<span class="risk-icon" title="高风险爆款" aria-label="高风险爆款" role="img"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#e56b3f" d="M10.27 3.6a2 2 0 0 1 3.46 0l8.04 13.92a2 2 0 0 1-1.73 3H3.96a2 2 0 0 1-1.73-3z"/><path d="M12 8v5.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="#fff"/></svg></span>':''}</td><td>${esc(x.name)}</td><td>${x.complaints==null?'—':`<span class="link" data-complaints="${i}">${x.complaints}</span>`}</td><td>${x.rate==null?'—':x.rate.toFixed(2)+'%'}</td><td>${x.month??'—'}</td><td>${x.week??'—'}</td><td>${esc(x.creator||(x.source==='系统'?'系统':'管理员'))}<br><span class="muted">${x.entered}</span></td><td><span class="link" data-batches="${i}">${(x.batches||[]).length}</span></td><td>${(x.batches||[]).reduce((n,b)=>n+b.qty,0)}</td><td>${esc(x.warehouse)}</td><td>${x.state==='当前'?'<span class="link" style="color:#d9534f" data-delete="'+i+'">归档</span>':'<span class="link" data-compare="'+i+'">对比改善</span>'}</td></tr>`).join(''):'<tr><td colspan="11" class="empty">暂无匹配数据</td></tr>'}
+function improvementStatus(x){let c=x.currentMetrics;if(!c||x.complaints==null||x.rate==null||c.complaints==null||c.rate==null)return '待判断';return c.complaints<=x.complaints&&c.rate<=x.rate&&(c.complaints<x.complaints||c.rate<x.rate)?'是':'否'} function render(){$('riskFilter').style.display=tab==='当前'?'':'none';$('actionBar').style.display=tab==='当前'?'flex':'none';let q=$('keyword').value.trim().toLowerCase(),s=$('source').value,w=$('warehouse').value;let filtered=data.map((x,i)=>({x,i})).filter(({x})=>x.state===tab&&inRange(x[ranges[tab].key])&&(!q||x.sku.toLowerCase().includes(q))&&(!s||x.source===s)&&(!w||x.warehouse===w)&&(tab!=='当前'||!$('riskFilter').value||(x.risk?'是':'否')===$('riskFilter').value));if(sortKey)filtered.sort((a,b)=>{let av=sortValue(a.x,sortKey),bv=sortValue(b.x,sortKey);if(av==null)return bv==null?0:1;if(bv==null)return -1;return (av<bv?-1:av>bv?1:0)*sortDirection});document.querySelectorAll('[data-sort]').forEach(b=>{let active=b.dataset.sort===sortKey;b.classList.toggle('active',active);b.querySelector('.sort-arrow').textContent=active?(sortDirection===1?'↑':'↓'):'↕';b.parentElement.setAttribute('aria-sort',active?(sortDirection===1?'ascending':'descending'):'none')});$('count').textContent=filtered.length;$('rows').innerHTML=filtered.length?filtered.map(({x,i})=>`<tr><td><span class="product">${esc(x.sku)}</span> ${x.risk?'<span class="risk-icon" title="高风险爆款" aria-label="高风险爆款" role="img"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#e56b3f" d="M10.27 3.6a2 2 0 0 1 3.46 0l8.04 13.92a2 2 0 0 1-1.73 3H3.96a2 2 0 0 1-1.73-3z"/><path d="M12 8v5.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="#fff"/></svg></span>':''}</td><td>${esc(x.name)}</td><td>${x.complaints==null?'—':`<span class="link" data-complaints="${i}">${x.complaints}</span>`}</td><td>${x.rate==null?'—':x.rate.toFixed(2)+'%'}</td><td>${x.month??'—'}</td><td>${x.week??'—'}</td><td>${esc(x.creator||(x.source==='系统'?'系统':'管理员'))}<br><span class="muted">${x.entered}</span></td><td>${x.updated?'系统<br><span class="muted">'+esc(x.updated)+'</span>':'—'}</td><td><span class="link" data-batches="${i}">${(x.batches||[]).length}</span></td><td>${(x.batches||[]).reduce((n,b)=>n+b.qty,0)}</td><td>${esc(x.warehouse)}</td><td>${x.state==='当前'?'<span class="link" style="color:#d9534f" data-delete="'+i+'">归档</span>':'<span class="link" data-compare="'+i+'">对比改善</span>'}</td></tr>`).join(''):'<tr><td colspan="12" class="empty">暂无匹配数据</td></tr>'}
 document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{if(sortKey===b.dataset.sort)sortDirection*=-1;else{sortKey=b.dataset.sort;sortDirection=1}render()});
 function openDialog(title,body,foot,wide=false){$('title').textContent=title;$('body').innerHTML=body;$('foot').innerHTML=foot;$('dialog').classList.toggle('wide',wide);$('overlay').classList.add('show')}function closeDialog(){$('overlay').classList.remove('show')}function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2400)}
-function detail(i){let x=data[i];openDialog('全检详情 · '+x.sku,`<div>${esc(x.name)}</div><div class="section-title">名单信息与当前指标</div><div class="info-grid"><div><span>仓库</span><b>${esc(x.warehouse)}</b></div><div><span>创建人</span><b>${esc(x.creator || (x.source==='系统' ? '系统' : '管理员'))}</b></div><div><span>创建时间</span><b>${x.entered}</b></div><div><span>状态 / 变化时间</span><b>${x.state==='当前'?'全检中':'已移出'} / ${x.changed}</b></div><div><span>近30天销量</span><b>${x.month??'—'}</b></div><div><span>近7天销量</span><b>${x.week??'—'}</b></div><div><span>近30天客诉</span><b>${x.complaints===null?'—':x.complaints+' 次'}</b></div></div><div class="section-title">客诉与退款</div><p>客诉问题：${esc(x.problem)}　｜　退款类信息：${esc(x.refund)}</p><div class="section-title">全检记录</div><table class="detail-table"><tr><th>质检时间</th><th>质检员</th><th>质检数量</th></tr><tr><td>${x.check}</td><td>${x.inspector}</td><td>${x.qty}</td></tr></table>`,`<button class="btn" onclick="closeDialog()">关闭</button>`,true)}
+function detail(i){let x=data[i];openDialog('全检详情 · '+x.sku,`<div>${esc(x.name)}</div><div class="section-title">名单信息与当前指标</div><div class="info-grid"><div><span>仓库</span><b>${esc(x.warehouse)}</b></div><div><span>创建人</span><b>${esc(x.creator || (x.source==='系统' ? '系统' : '管理员'))}</b></div><div><span>创建时间</span><b>${x.entered}</b></div><div><span>状态 / 变化时间</span><b>${x.state==='当前'?'全检中':'已移出'} / ${x.changed}</b></div><div><span>近30天出库量</span><b>${x.month??'—'}</b></div><div><span>近7天出库量</span><b>${x.week??'—'}</b></div><div><span>近30天客诉</span><b>${x.complaints===null?'—':x.complaints+' 次'}</b></div></div><div class="section-title">客诉与退款</div><p>客诉问题：${esc(x.problem)}　｜　退款类信息：${esc(x.refund)}</p><div class="section-title">全检记录</div><table class="detail-table"><tr><th>质检时间</th><th>质检员</th><th>质检数量</th></tr><tr><td>${x.check}</td><td>${x.inspector}</td><td>${x.qty}</td></tr></table>`,`<button class="btn" onclick="closeDialog()">关闭</button>`,true)}
 function showBatches(i){const x=data[i],b=x.batches||[];openDialog('质检批次 · '+x.sku,`<table class="detail-table"><thead><tr><th>入库批次</th><th>质检数量</th><th>质检员</th></tr></thead><tbody>${b.length?b.map(v=>`<tr><td>${esc(v.batch)}</td><td>${v.qty}</td><td>${esc(v.inspector)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">暂无质检批次</td></tr>'}</tbody></table>`,`<button class="btn" onclick="closeDialog()">关闭</button>`)}
 data[3].currentMetrics={complaints:1,rate:0.4,month:110,week:38,updated:'2026-11-25 09:00'};
-function compare(i){let x=data[i],c=x.currentMetrics;const fmt=(v,p)=>v==null?'—':p?v.toFixed(2)+'%':String(v);let fields=[['近30天客诉','complaints',false],['质量退款率','rate',true],['近30天销量','month',false],['近7天销量','week',false]];openDialog('改善对比 · '+x.sku,`<p>${esc(x.warehouse)}　｜　${esc(x.name)}</p><div class="warn">移出时的数据已留存；当前指标与移出时的滚动周期分别统计，具体计算口径以业务定义为准。</div><table class="detail-table"><thead><tr><th>指标</th><th>移出时（${esc(x.changed)}）</th><th>当前${c?'（'+esc(c.updated)+'）':''}</th><th>变化</th></tr></thead><tbody>${fields.map(([label,key,p])=>{let a=x[key],b=c?.[key],diff=a==null||b==null?null:b-a;return `<tr><td>${label}</td><td>${fmt(a,p)}</td><td>${fmt(b,p)}</td><td>${diff==null?'—':(diff>0?'+':'')+(p?diff.toFixed(2)+'%':diff)}</td></tr>`}).join('')}</tbody></table><p class="hint">客诉次数及质量退款率下降可作为改善参考；销量变化用于辅助观察。</p>`,`<button class="btn" onclick="closeDialog()">关闭</button>`,true)}
-$('rows').onclick=e=>{if(e.target.dataset.batches!==undefined)showBatches(+e.target.dataset.batches);if(e.target.dataset.compare!==undefined)compare(+e.target.dataset.compare);if(e.target.dataset.delete!==undefined){let i=+e.target.dataset.delete,x=data[i];openDialog('归档全检产品',`<div style="display:flex;gap:14px;align-items:flex-start;padding:4px 2px 8px"><div style="width:36px;height:36px;flex:none;border-radius:50%;background:#fff4e8;color:#e89b38;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:bold">!</div><div style="flex:1"><div style="font-size:15px;font-weight:600;color:#344d5d;margin:3px 0 12px">确认将该产品归档？</div><div style="background:#f6f9fa;border:1px solid #e3ebef;border-radius:3px;padding:10px 14px;color:#536a7b"><span style="color:#8b9ca9">产品编码</span>　<b>${esc(x.sku)}</b><span style="display:inline-block;margin-left:30px;color:#8b9ca9">仓库</span>　${esc(x.warehouse)}</div><p style="color:#81909b;font-size:12px;margin:12px 0 0">归档后，产品退出全检名单；归档时的数据将保留，用于后续对比。</p></div></div>`,`<button class="btn" onclick="closeDialog()">取消</button><button class="btn primary" onclick="removeProduct(${i})">确认归档</button>`)}};
+$('rows').onclick=e=>{if(e.target.dataset.batches!==undefined)showBatches(+e.target.dataset.batches);if(e.target.dataset.compare!==undefined)compare(+e.target.dataset.compare);if(e.target.dataset.delete!==undefined){let i=+e.target.dataset.delete,x=data[i];openDialog('确认归档'+x.warehouse+'的产品 ','<p class="archive-note">归档后，产品将退出全检名单，历史数据仍可用于对比。</p>',`<button class="btn" onclick="closeDialog()">取消</button><button class="btn primary" onclick="removeProduct(${i})">确认归档</button>`);const code=document.createElement('strong');code.className='archive-sku';code.textContent=x.sku;$('title').append(code,'？')}};
 function now(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}function removeProduct(i){const snapshot=JSON.parse(JSON.stringify(data[i]));snapshot.state='已移出';snapshot.changed=now();snapshot.currentMetrics=null;data[i]=snapshot;closeDialog();render();toast('已归档并保存当时数据')}
-$('search').onclick=()=>render();$('keyword').onkeydown=e=>{if(e.key==='Enter')render()};$('reset').onclick=()=>{['keyword','source','riskFilter'].forEach(i=>$(i).value='');$('warehouse').value='惠州B仓库';render()};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(v=>v.classList.toggle('active',v===b));render()});$('close').onclick=closeDialog;$('overlay').onclick=e=>{if(e.target===$('overlay'))closeDialog()};
-$('add').onclick=()=>openDialog('添加全检产品',`<div class="field"><label>仓库 <span style="color:red">*</span></label><select id="newWarehouse"><option value="">请选择仓库</option><option>惠州B仓库</option><option>海外仓惠州集货仓库</option><option>FBA精铺惠州集货仓</option></select></div><div class="field"><label>产品编码 <span style="color:red">*</span></label><input id="newSku" placeholder="请输入产品编码"></div>`,`<button class="btn" onclick="closeDialog()">取消</button><button class="btn primary" onclick="addProduct()">确定</button>`);
-function addProduct(){let sku=$('newSku').value.trim(),warehouse=$('newWarehouse').value;if(!warehouse||!sku){alert('请选择仓库并填写产品编码');return}if(data.some(x=>x.sku.toLowerCase()===sku.toLowerCase()&&x.warehouse===warehouse&&x.state==='当前')){alert('该仓库的产品已在当前名单中');return}let t=now();data.unshift({warehouse,sku,name:'—',problem:'—',complaints:null,refund:'—',rate:null,month:null,week:null,source:'手动添加',creator:'管理员',entered:t,state:'当前',changed:t,check:'—',inspector:'—',qty:'—',hot:false,risk:false});tab='当前';document.querySelectorAll('[data-tab]').forEach(v=>v.classList.toggle('active',v.dataset.tab===tab));['keyword','source'].forEach(i=>$(i).value='');$('warehouse').value=warehouse;closeDialog();render();toast('添加成功')}
-$('rules').onclick=()=>openDialog('判定规则设置',`<p style="margin:0 0 16px;color:#8b9aa6;font-size:12px;line-height:1.7">满足爆款条件的产品自动进入列表；满足高风险条件的爆款额外标记为高风险。</p><div style="border:1px solid #dbe6eb;border-radius:3px;padding:5px 14px 12px;margin-bottom:12px"><div class="section-title">第一层：爆款判定</div><div style="display:flex;align-items:center;flex-wrap:wrap"><div class="field"><label>近 30 天销量</label><span>＞</span><input type="number" id="tm" min="0" value="${threshold.month}" style="width:100px"><span>件</span></div><span>，且</span><div class="field"><label style="width:auto">近 7 天销量</label><span>＞</span><input type="number" id="tw" min="0" value="${threshold.week}" style="width:100px"><span>件</span></div></div></div><div style="border:1px solid #f1d8cc;border-radius:3px;padding:5px 14px 12px;background:#fffcfa"><div class="section-title" style="border-color:#e89a6e">第二层：高风险爆款判定</div><div style="display:flex;align-items:center;flex-wrap:wrap"><div class="field"><label>近 30 天客诉次数</label><span>≥</span><input type="number" id="tc" min="0" value="${threshold.complaints}" style="width:100px"><span>次</span></div><span>，且</span><div class="field"><label style="width:auto">质量退货率</label><span>≥</span><input type="number" id="tr" min="0" step="0.1" value="${threshold.rate}" style="width:100px"><span>%</span></div></div></div>`,`<button class="btn" onclick="closeDialog()">取消</button><button class="btn primary" onclick="saveRules()">保存</button>`);function saveRules(){let vals=['tm','tw','tc','tr'].map(i=>$(i).value);if(vals.some(v=>v===''||+v<0)||+vals[3]>100){alert('请输入有效阈值，退货率范围为 0–100');return}threshold={month:+vals[0],week:+vals[1],complaints:+vals[2],rate:+vals[3]};closeDialog();toast('规则已保存')}render();
+$('search').onclick=queryList;document.querySelector('.filters').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();queryList()}};$('reset').onclick=()=>{ranges[tab]=defaultRange();showRange();['keyword','source','riskFilter'].forEach(i=>$(i).value='');$('warehouse').value='惠州B仓库';render()};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;showRange();document.querySelectorAll('[data-tab]').forEach(v=>v.classList.toggle('active',v===b));render()});$('close').onclick=closeDialog;$('overlay').onclick=e=>{if(e.target===$('overlay'))closeDialog()};
+$('add').onclick=()=>openDialog('添加全检产品',`<div class="field"><label>仓库 <span style="color:red">*</span></label><select id="newWarehouse" disabled><option selected>惠州B仓库</option></select></div><div class="field"><label>产品编码 <span style="color:red">*</span></label><input id="newSku" placeholder="请输入产品编码"></div>`,`<button class="btn" onclick="closeDialog()">取消</button><button class="btn primary" onclick="addProduct()">确定</button>`);
+function addProduct(){let sku=$('newSku').value.trim(),warehouse=$('newWarehouse').value;if(!warehouse||!sku){alert('请填写产品编码');return}if(data.some(x=>x.sku.toLowerCase()===sku.toLowerCase()&&x.warehouse===warehouse&&x.state==='当前')){alert('该仓库的产品已在当前名单中');return}let t=now();data.unshift({warehouse,sku,name:'—',problem:'—',complaints:null,refund:'—',rate:null,month:null,week:null,source:'手动添加',creator:'管理员',entered:t,state:'当前',changed:t,check:'—',inspector:'—',qty:'—',hot:false,risk:false});tab='当前';document.querySelectorAll('[data-tab]').forEach(v=>v.classList.toggle('active',v.dataset.tab===tab));['keyword','source'].forEach(i=>$(i).value='');$('warehouse').value=warehouse;$('riskFilter').value='';ranges[tab]={...defaultRange(),key:'entered'};showRange();closeDialog();render();toast('添加成功')}
+$('rules').onclick=()=>openDialog('判定规则设置',`<p style="margin:0 0 16px;color:#8b9aa6;font-size:12px;line-height:1.7">满足爆款条件的产品自动进入列表；满足高风险条件的爆款额外标记为高风险。</p><div style="border:1px solid #dbe6eb;border-radius:3px;padding:5px 14px 12px;margin-bottom:12px"><div class="section-title">第一层：爆款判定</div><div style="display:flex;align-items:center;flex-wrap:wrap"><div class="field"><label>近 30 天出库量</label><span>≥</span><input type="number" id="tm" min="0" value="${threshold.month}" style="width:100px"><span>件</span></div><span>，且</span><div class="field"><label style="width:auto">近 7 天出库量</label><span>≥</span><input type="number" id="tw" min="0" value="${threshold.week}" style="width:100px"><span>件</span></div></div></div><div style="border:1px solid #f1d8cc;border-radius:3px;padding:5px 14px 12px;background:#fffcfa"><div class="section-title" style="border-color:#e89a6e">第二层：高风险爆款判定</div><div style="display:flex;align-items:center;flex-wrap:wrap"><div class="field"><label>近 30 天客诉次数</label><span>≥</span><input type="number" id="tc" min="0" value="${threshold.complaints}" style="width:100px"><span>次</span></div><span>，且</span><div class="field"><label style="width:auto">质量退款率</label><span>≥</span><input type="number" id="tr" min="0" step="0.1" value="${threshold.rate}" style="width:100px"><span>%</span></div></div></div><div class="section-title">自动归档</div><div class="field">系统入列的产品连续<input id="archiveDays" type="number" min="1" step="1" aria-label="连续不达标天数" value="${threshold.days}" style="width:76px">个自然日不满足爆款出库量条件时自动归档。</div>`,`<button class="btn" onclick="closeDialog()">取消</button><button class="btn primary" onclick="saveRules()">保存</button>`);function saveRules(){const days=Number($('archiveDays').value);if(!Number.isSafeInteger(days)||days<1){alert('连续不达标天数须为正整数');return}let vals=['tm','tw','tc','tr'].map(i=>$(i).value);if(vals.some(v=>v===''||+v<0)||+vals[3]>100){alert('请输入有效阈值，退款率范围为 0–100');return}threshold={month:+vals[0],week:+vals[1],complaints:+vals[2],rate:+vals[3],days};closeDialog();toast('规则已保存')}render();
 </script><script>
 // 每轮归档保留独立快照；产品视图按仓库与编码聚合。
 const earlier=JSON.parse(JSON.stringify(data[3]));Object.assign(earlier,{entered:'2026-09-01 09:00',changed:'2026-10-01 15:00',complaints:6,rate:2.6,month:180,week:62,batches:[{batch:'R2610011201',qty:90,inspector:'刘鹏'}]});data.push(earlier);
 const archiveSamples=[{warehouse:'惠州B仓库',sku:'I501280156',name:'USB 多接口扩展坞',source:'系统',entered:'2026-10-10 10:00',changed:'2026-11-12 10:00',complaints:4,rate:1.8,month:220,week:65,batches:[{batch:'R2611048172',qty:100,inspector:'梁冬梅'}],currentMetrics:{complaints:2,rate:0.9,month:200,week:58,updated:'2026-11-25 09:00'}},{warehouse:'惠州B仓库',sku:'I501290268',name:'电脑散热风扇',source:'手动添加',creator:'管理员',entered:'2026-10-25 11:30',changed:'2026-11-20 16:20',complaints:3,rate:1.5,month:135,week:52,batches:[{batch:'R2611182366',qty:60,inspector:'刘鹏'},{batch:'R2611121328',qty:80,inspector:'陈明'}],currentMetrics:{complaints:4,rate:1.7,month:150,week:55,updated:'2026-11-25 09:00'}}];
 archiveSamples.forEach(x=>data.push({...x,state:'已移出',risk:false}));
 const originalRender=render,headRow=document.querySelector('.tablebox thead tr'),currentHead=headRow.innerHTML,expandedGroups=new Set();
-function archiveKey(x){return JSON.stringify([x.warehouse,x.sku])}
+function archiveKey(x){return JSON.stringify([x.warehouse,x.sku.toUpperCase()])}
 function groupArchives(){const groups=new Map();data.forEach((x,i)=>{if(x.state!=='已移出')return;let k=archiveKey(x);if(!groups.has(k))groups.set(k,[]);groups.get(k).push({x,i})});for(const v of groups.values())v.sort((a,b)=>b.x.changed.localeCompare(a.x.changed));return groups}
 render=function(){
+ $('source').style.display=tab==='当前'?'':'none';
  if(tab==='当前'){$('riskFilter').style.display='';headRow.innerHTML=currentHead;originalRender();headRow.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{if(sortKey===b.dataset.sort)sortDirection*=-1;else{sortKey=b.dataset.sort;sortDirection=1}render()});return}
- $('riskFilter').style.display='none';$('actionBar').style.display='none';$('snapshotTip').style.display='block';headRow.innerHTML='<th>产品编码</th><th>产品名称</th><th>仓库</th><th>归档次数</th><th>最近归档时间</th><th>操作</th>';
- let q=$('keyword').value.trim().toLowerCase(),warehouse=$('warehouse').value,source=$('source').value;
- let groups=[...groupArchives().entries()].filter(([k,v])=>{let x=v[0].x;return (!q||(x.sku+x.name).toLowerCase().includes(q))&&(!warehouse||x.warehouse===warehouse)&&(!source||v.some(r=>r.x.source===source))});
- $('count').textContent=groups.length;$('rows').innerHTML=groups.length?groups.map(([k,v])=>{let x=v[0].x,open=expandedGroups.has(k),key=esc(k);return `<tr><td><button class="sort-btn blue" data-expand="${key}" aria-expanded="${open}">${open?'▾':'▸'}</button>　${esc(x.sku)}</td><td>${esc(x.name)}</td><td>${esc(x.warehouse)}</td><td>${v.length}</td><td>${esc(x.changed)}</td><td><span class="link" data-expand="${key}">${open?'收起':'展开'}</span></td></tr>${open?`<tr><td colspan="6" style="padding:12px 20px;background:#f6fafb"><table class="detail-table"><thead><tr><th>归档轮次</th><th>创建时间</th><th>归档时间</th><th>近30天客诉</th><th>质量退款率</th><th>近30天销量</th><th>近7天销量</th><th>质检批次</th><th>质检总数</th><th>操作</th></tr></thead><tbody>${v.map(({x:r,i},pos)=>`<tr><td>第 ${v.length-pos} 轮</td><td>${esc(r.entered)}</td><td>${esc(r.changed)}</td><td>${r.complaints==null?'—':`<span class="link" data-complaints="${i}">${r.complaints}</span>`}</td><td>${r.rate==null?'—':r.rate.toFixed(2)+'%'}</td><td>${r.month??'—'}</td><td>${r.week??'—'}</td><td><span class="link" data-batches="${i}">${(r.batches||[]).length}</span></td><td>${(r.batches||[]).reduce((n,b)=>n+b.qty,0)}</td><td><span class="link" data-compare="${i}">对比改善</span></td></tr>`).join('')}</tbody></table></td></tr>`:''}`}).join(''):'<tr><td colspan="6" class="empty">暂无匹配数据</td></tr>';
+ $('riskFilter').style.display='none';$('actionBar').style.display='none';headRow.innerHTML='<th>产品编码</th><th>产品名称</th><th>仓库</th><th>归档次数</th><th>最近归档时间</th><th>操作</th>';
+ let q=$('keyword').value.trim().toLowerCase(),warehouse=$('warehouse').value;
+ let groups=[...groupArchives().entries()].filter(([k,v])=>{let x=v[0].x;return inRange(x.changed)&&(!q||x.sku.toLowerCase().includes(q))&&(!warehouse||x.warehouse===warehouse)});
+ $('count').textContent=groups.length;$('rows').innerHTML=groups.length?groups.map(([k,v])=>{let x=v[0].x,open=expandedGroups.has(k),key=esc(k);return `<tr><td><button type="button" class="archive-toggle" data-expand="${key}" aria-expanded="${open}" aria-label="${open?'收起':'展开'} ${esc(x.sku)} 归档明细"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5L16 12L9 19"/></svg></button>${esc(x.sku)}</td><td>${esc(x.name)}</td><td>${esc(x.warehouse)}</td><td>${v.length}</td><td>${esc(x.changed)}</td><td><button class="sort-btn blue" data-compare="${v[0].i}">对比改善</button></td></tr>${open?`<tr><td colspan="6" style="padding:12px 20px;background:#f6fafb"><table class="detail-table"><thead><tr><th>归档轮次</th><th>创建时间</th><th>归档时间</th><th>近30天客诉</th><th>质量退款率</th><th>近30天出库量</th><th>近7天出库量</th><th>质检批次</th><th>质检总数</th></tr></thead><tbody>${v.map(({x:r,i},pos)=>`<tr><td>第 ${v.length-pos} 轮</td><td>${esc(r.entered)}</td><td>${esc(r.changed)}</td><td>${r.complaints==null?'—':`<span class="link" data-complaints="${i}">${r.complaints}</span>`}</td><td>${r.rate==null?'—':r.rate.toFixed(2)+'%'}</td><td>${r.month??'—'}</td><td>${r.week??'—'}</td><td><span class="link" data-batches="${i}">${(r.batches||[]).length}</span></td><td>${(r.batches||[]).reduce((n,b)=>n+b.qty,0)}</td></tr>`).join('')}</tbody></table></td></tr>`:''}`}).join(''):'<tr><td colspan="6" class="empty">暂无匹配数据</td></tr>';
 };
 function showComplaints(i){const x=data[i],n=x.complaints??0,types=['缺少配件','发错货','链接与实物不符','少发/漏发'],counts=types.map((_,j)=>Math.floor(n/4)+(j<n%4?1:0));openDialog('近30天客诉 · '+x.sku,`<table class="detail-table"><thead><tr><th>问题类型</th><th>次数</th></tr></thead><tbody>${types.map((type,j)=>`<tr><td>${type}</td><td>${counts[j]}</td></tr>`).join('')}</tbody></table>`,`<button class="btn" onclick="closeDialog()">关闭</button>`)}
 $('rows').addEventListener('click',e=>{if(e.target.dataset.complaints!==undefined)showComplaints(+e.target.dataset.complaints)});
-$('rows').addEventListener('click',e=>{let key=e.target.dataset.expand;if(key!==undefined){expandedGroups.has(key)?expandedGroups.delete(key):expandedGroups.add(key);render()}});
-compare=function(i,mode='current'){
- const x=data[i],next=data.filter(r=>r.state==='已移出'&&r.warehouse===x.warehouse&&r.sku===x.sku&&r.changed>x.changed).sort((a,b)=>a.changed.localeCompare(b.changed))[0],c=mode==='next'?next:x.currentMetrics;
- const stamp=c?(mode==='next'?c.changed:c.updated):'',fmt=(v,p)=>v==null?'—':p?v.toFixed(2)+'%':String(v),fields=[['近30天客诉','complaints',false],['质量退款率','rate',true],['近30天销量','month',false],['近7天销量','week',false]];
- openDialog('改善对比 · '+x.sku,`<table class="detail-table"><thead><tr><th>指标</th><th>归档时的数据<br><span class="muted">归档时间：${esc(x.changed.slice(0,10))}</span></th><th>最新数据<br><span class="muted">${stamp?'统计时间：'+esc(stamp.slice(0,10)):'暂无统计时间'}</span></th><th>变化（最新 − 归档时）</th></tr></thead><tbody>${fields.map(([label,key,p])=>{let a=x[key],b=c?.[key],diff=a==null||b==null?null:b-a,isRisk=key==='complaints'||key==='rate',color=isRisk&&diff!=null?(diff<0?'#2ca36b':diff>0?'#e35b55':'inherit'):'inherit',change=diff==null?'—':(diff>0?'+':'')+(p?diff.toFixed(2)+'%':diff);return `<tr><td>${label}</td><td>${fmt(a,p)}</td><td>${fmt(b,p)}</td><td style="color:${color};font-weight:${isRisk&&diff?'600':'normal'}">${change}</td></tr>`}).join('')}</tbody></table>`,`<button class="btn" onclick="closeDialog()">关闭</button>`,true)
-};render();
+$('rows').addEventListener('click',e=>{let key=e.target.closest('button[data-expand]')?.dataset.expand;if(key!==undefined){expandedGroups.has(key)?expandedGroups.delete(key):expandedGroups.add(key);render()}});
+
+// 不同仓库、不同轮次的原型数据
+;(()=>{
+const groups=[
+ {wh:'惠州B仓库',sku:'I501280156',name:'USB 多接口扩展坞',rounds:[
+ ['2026-07-16',8,3.6,186,53],['2026-08-18',5,2.2,202,59],['2026-09-10',7,2.8,213,61],['2026-10-09',3,1.4,192,54],['2026-11-12',4,1.8,220,65]],latest:['2026-11-25',2,0.9,200,58]},
+ {wh:'海外仓惠州集货仓库',sku:'I501280156',name:'USB 多接口扩展坞',rounds:[
+ ['2026-08-12',3,1.5,125,37],['2026-09-28',2,1.1,163,49],['2026-11-09',5,2.1,179,56]],latest:['2026-11-25',6,2.6,205,61]},
+ {wh:'惠州B仓库',sku:'I501285841',name:'54工业工具 · 连接件',rounds:[
+ ['2026-10-01',6,2.6,180,62],['2026-11-18',2,0.8,96,32]],latest:['2026-11-25',1,0.4,110,38]},
+ {wh:'惠州B仓库',sku:'I501290268',name:'电脑散热风扇',rounds:[
+ ['2026-11-20',3,1.5,135,52]],latest:['2026-11-25',4,1.7,150,55]}
+]
+
+for(const g of groups.slice(0,2)){
+ g.rounds.forEach(([date,complaints,rate,month,week],i)=>{
+  if(data.some(r=>r.sku===g.sku&&r.warehouse===g.wh&&r.changed.startsWith(date)))return
+  const [updated,c,r,m,w]=g.latest
+  data.push({warehouse:g.wh,sku:g.sku,name:g.name,state:'已移出',source:'系统',entered:date.slice(0,8)+'01 09:00',changed:date+' 16:00',complaints,rate,month,week,batches:[],currentMetrics:{updated,complaints:c,rate:r,month:m,week:w}})
+ })
+}
+})()
+// 仅平移内置示例的日期，保持各轮间隔，确保默认区间有可查看的记录。
+const demoToday=new Date(),demoBase=Date.UTC(2026,10,25)
+function demoStamp(v){
+ if(!v||!v.startsWith('2026-'))return v
+ return dayAt((Date.parse(v.slice(0,10))-demoBase)/86400000,demoToday)+v.slice(10)
+}
+for(const r of data){
+ for(const key of ['entered','changed','updated','check'])if(r[key])r[key]=demoStamp(r[key])
+ if(r.currentMetrics)r.currentMetrics={...r.currentMetrics,updated:demoStamp(r.currentMetrics.updated)}
+}
+const rootDialog=document.getElementById('qc-rounds-demo')
+function compare(i){
+ const history=groupArchives().get(archiveKey(data[i])).map(r=>r.x).reverse()
+ const x=history.at(-1),current=x.currentMetrics
+ const vals=(r,t)=>[t.slice(0,10),r.complaints,r.rate,r.month,r.week]
+ const group={wh:esc(x.warehouse),sku:esc(x.sku),rounds:history.map(r=>vals(r,r.changed)),latest:current?vals(current,current.updated):['—',null,null,null,null]}
+ showTrend(group)
+}
+function showTrend(group){
+ const root=rootDialog,report=$('qc-trends'),events=new AbortController()
+ let baseline=group.rounds.length-1,open=true,watched=null,page=0
+ const size=6, total=group.rounds.length
+ let start=0,end=total
+ root.showModal()
+const field=['近30天客诉','质量退款率','近30天出库量','近7天出库量'],unit=['次','%','件','件']
+const pretty=(v,i,long=false)=>v==null?'—':i===1?v.toFixed(2)+'%':String(v)+(long?' '+unit[i]:'')
+function delta(i){
+ const a=group.rounds[baseline][i+1], b=group.latest?.[i+1]
+ if(a==null||b==null)return '<span class="qdelta">—</span>'
+ const d=Math.round((b-a)*100)/100
+ const tone=i>1||d===0?'':d<0?'qbetter':'qworse'
+ const change=(d>0?'+':d<0?'−':'')+(i===1?Math.abs(d).toFixed(2)+' 个百分点':Math.abs(d)+' '+unit[i])
+ return '<span class="qdelta"><span>'+pretty(a,i)+' → '+pretty(b,i)+'</span><strong class="'+tone+'">'+change+'</strong></span>'
+}
+const colors=['var(--complaints)','var(--curve)','var(--monthly)','var(--weekly)']
+function marker(i,cx,y,now){
+ const color=colors[i],fill=now?color:'var(--sheet)'
+ if(i%2)return '<path d="M'+cx+' '+(y-4.5)+'l4.5 4.5 -4.5 4.5 -4.5 -4.5Z" fill="'+color+'"/>'
+ return '<circle cx="'+cx+'" cy="'+y+'" r="'+(now?4.5:3.8)+'" fill="'+fill+'" stroke="'+color+'" stroke-width="2"/>'
+}
+const icon=i=>'<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 7H20" stroke="'+colors[i]+'" stroke-width="2"/>'+marker(i,10,7,false)+'</svg>'
+const caption=(j)=>j===group.rounds.length?'最新':'第'+(j+1)+'轮'
+const label=(r,j)=>caption(j)+' '+(r?.[0]||'')+'，'+field.map((s,i)=>s+' '+pretty(r?.[i+1],i,true)).join('，')
+function axisMax(m,step){
+ return Math.max(step,Math.ceil(m/step)*step)
+}
+let inspected=null
+function clearCard(){
+ const card=report.querySelector('.qtip')
+ if(card)card.hidden=true
+ if(inspected)inspected.removeAttribute('aria-describedby')
+ report.querySelectorAll('.qinspected').forEach(x=>x.classList.remove('qinspected'))
+ inspected=null
+}
+function showCard(target){
+ if(!open||!target||target===inspected)return
+ clearCard()
+ const k=Number(target.dataset.node), latest=k===group.rounds.length
+ const row=latest?group.latest:group.rounds[k]
+ if(!row)return
+ inspected=target
+ const card=report.querySelector('.qtip')
+ card.innerHTML='<div class="qtiphead"><strong>'+(latest?'最新数据':'第 '+(k+1)+' 轮归档')+'</strong><time>'+row[0]+'</time></div>'+
+  field.map((s,i)=>'<div class="qtiprow"><span>'+icon(i)+s+'</span><strong>'+pretty(row[i+1],i,true)+'</strong></div>').join('')
+ card.hidden=false
+ target.setAttribute('aria-describedby',card.id)
+ const chart=target.closest('.qgraph')
+ chart.querySelectorAll('.qmarks').forEach(node=>node.classList.toggle('qinspected',Number(node.dataset.track)===k))
+ const host=report.getBoundingClientRect(),hit=target.getBoundingClientRect()
+ const cx=(hit.left+hit.right)/2-host.left,cy=(hit.top+hit.bottom)/2-host.top
+ const w=card.offsetWidth,h=card.offsetHeight,pad=9,gap=22
+ const clamp=(v,limit)=>Math.min(limit-pad,Math.max(pad,v))
+ let left=cx+gap,top=cy-h/2
+ if(left+w>host.width-pad){
+  if(cx-gap-w>=pad)left=cx-gap-w
+  else{
+   left=cx-w/2
+   top=hit.bottom-host.top+6+h<=host.height-pad?hit.bottom-host.top+6:hit.top-host.top-6-h
+  }
+ }
+ const bounds=chart.getBoundingClientRect()
+ if(bounds.height>=h&&(left>cx||left+w<cx)){
+  top=Math.min(bounds.bottom-host.top-h,Math.max(bounds.top-host.top,top))
+ }
+ card.style.left=Math.round(clamp(left,host.width-w))+'px'
+ card.style.top=Math.round(clamp(top,host.height-h))+'px'
+}
+function paint(){
+ if(!open||report.hidden)return
+ clearCard()
+ const periods=[...group.rounds.slice(start,total-page*size),group.latest],count=periods.length
+ const width=report.querySelector('.qgraph').clientWidth
+ if(width<100)return
+ const left=width>435?38:25,right=width>435?39:26,end=width-right
+ const band=(end-left)/count,x=k=>left+band*(k+.5)
+ const axis=report.querySelector('.qaxisrow')
+ axis.style.paddingLeft=left+'px';axis.style.paddingRight=right+'px'
+ const max=i=>Math.max(0,...[...group.rounds,group.latest].map(r=>r?.[i+1]).filter(Number.isFinite))
+ const saleMax=axisMax(Math.max(max(2),max(3)),50)
+ const peaks=[axisMax(max(0),2),axisMax(max(1)+1,2),saleMax,saleMax]
+ const attr=(a,b)=>' x="'+a+'" y="'+b+'"'
+ const rect=(xx,yy,w,h,c,r=0)=>'<rect'+attr(xx,yy)+' width="'+w+'" height="'+Math.max(0,h)+'" rx="'+r+'" fill="'+c+'"/>'
+ function line(a,b,c,d,color,weight=1,dash=''){
+  return '<path d="M'+a+' '+b+'L'+c+' '+d+'" fill="none" stroke="'+color+'" stroke-width="'+weight+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'
+ }
+ function textAt(cx,y,v,fill,anchor='middle',c=''){
+  return '<text'+attr(cx,y)+' text-anchor="'+anchor+'" fill="'+fill+'" class="'+c+'">'+v+'</text>'
+ }
+ report.querySelectorAll('.qgraph').forEach((el,n)=>{
+  const h=el.clientHeight,floor=h-(n?12:19),top=23,dy=floor-top
+  const ypos=(i,k)=>floor-dy*periods[k]?.[i+1]/peaks[i]
+  const activeRange=n?[2,3]:[0,1],id=k=>k===count-1?total:start+k
+  let bg=rect(end-band,1,band,h-1,'var(--tint)',3),grid='',marks=''
+  for(let k=0;k<count-1;k++){
+   bg+='<g data-track="'+(k===count-1?total:start+k)+'" class="qbase">'+rect(x(k)-band/2,1,band,h-1,'var(--wash)',3)+line(x(k),3,x(k),floor,'var(--guide)',1,'3 4')+'</g>'
+  }
+  const ticks=n?(saleMax%4===0?4:2):(peaks[0]%4===0?4:2)
+  for(let j=0;j<=ticks;j++){
+   const f=j/ticks,y=floor-f*dy
+   grid+=line(left,y,end,y,'var(--rule)',1,j?'3 4':'')+
+    textAt(left-5,y+4,Number((peaks[n?2:0]*f).toFixed(1)),n?'var(--note)':colors[0],'end','qaxis')
+   if(!n)grid+=textAt(end+4,y+4,Number((peaks[1]*f).toFixed(2))+'%',colors[1],'start','qaxis')
+  }
+  for(const i of activeRange){
+   marks+='<g data-series="'+i+'">'
+   for(let k=1;k<count;k++){
+    if((page>0&&k===count-1)||periods[k-1]?.[i+1]==null||periods[k]?.[i+1]==null)continue
+    marks+=line(x(k-1),ypos(i,k-1),x(k),ypos(i,k),colors[i],2.25,k===count-1?'5 4':'')
+   }
+   marks+='</g>'
+  }
+  let targets=''
+  periods.forEach((r,k)=>{
+   const now=k===count-1,cx=x(k)
+   const points=activeRange.filter(i=>r?.[i+1]!=null).map(i=>ypos(i,k))
+   if(points.length){
+    const wide=Math.min(band-1,44),low=Math.max(0,Math.min(...points)-20),high=Math.min(h,Math.max(...points)+20)
+    const size=Math.max(44,high-low),pos=Math.min(h-size,Math.max(0,(high+low-size)/2))
+    targets+='<button type="button" class="qnode" aria-label="'+label(r,k)+'" data-node="'+id(k)+'" style="left:'+(cx-wide/2)+'px;top:'+pos+'px;width:'+wide+'px;height:'+size+'px"></button>'
+   }
+   marks+='<g class="qmarks" data-track="'+(k===count-1?total:start+k)+'">'
+   for(const i of activeRange){
+    const value=r?.[i+1],cy=ypos(i,k)
+    if(value==null){marks+=textAt(cx,i%2?top-6:floor-6,'—','var(--note)');continue}
+    const v=i===1&&band<51?Number(value.toFixed(2))+'%':pretty(value,i)
+    const peer=i^1,py=ypos(peer,k)
+    const above=r?.[peer+1]==null||cy<py||(cy===py&&i%2===0)
+    const nearby=[k-1,k+1].filter(j=>r&&periods[j]?.[i+1]!=null)
+    const slope=Math.max(0,...nearby.map(j=>(cy-ypos(i,j))*(above?1:-1)))
+    const extra=Math.ceil(slope*(v.length*3.25+1)/band)
+    const ty=above?Math.max(11,cy-Math.max(12,5+extra)):Math.min(h-2,cy+Math.max(18,14+extra))
+    marks+='<circle class="qring" cx="'+cx+'" cy="'+cy+'" r="8" fill="'+colors[i]+'"/>'+marker(i,cx,cy,now)+textAt(cx,ty,v,colors[i],'middle',now?'qem':'')
+   }
+   marks+='</g>'
+  })
+  const alt=periods.map((r,k)=>caption(id(k))+' '+activeRange.map(i=>field[i]+pretty(r?.[i+1],i,true)).join('，')).join('。')
+  el.innerHTML='<svg width="'+width+'" height="'+h+'" role="img" aria-label="'+alt+'">'+bg+grid+marks+'</svg>'+targets
+ })
+ indicateBaseline()
+}
+function indicateBaseline(){
+ report.querySelectorAll('[data-track]').forEach(e=>e.classList.toggle('qactive',Number(e.dataset.track)===baseline))
+}
+function summary(){
+ report.querySelectorAll('.qmetric').forEach((e,n)=>{
+  e.innerHTML=[2*n,2*n+1].map(i=>'<div class="qseries"><h3>'+icon(i)+field[i]+'</h3>'+delta(i)+'</div>').join('')
+ })
+ report.querySelector('select').value=String(baseline)
+ indicateBaseline()
+}
+function choose(k){
+ if(!Number.isInteger(k)||!group.rounds[k])return
+ clearCard()
+ baseline=k
+ page=Math.floor((total-1-k)/size)
+ render()
+ report.querySelector('select').focus({preventScroll:true})
+ report.querySelector('.qsr').textContent=label(group.rounds[k],k)+'。'+label(group.latest,group.rounds.length)
+
+}
+function render(){
+ clearCard()
+ end=total-page*size;start=Math.max(0,end-size)
+ if(watched){watched.disconnect();watched=null}
+
+ const rows=group.rounds.slice(start,end)
+ report.innerHTML='<div class="qhead"><h2 class="qtitle">改善对比 <span class="qsku">'+group.sku+'</span></h2><button class="qclose" type="button" data-back aria-label="关闭改善对比"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div>'+
+ '<div class="qinner">'+
+ '<div class="qtools"><div class="qselect"><label><span class="qsub">对比基准</span><select aria-label="选择归档对比基准">'+group.rounds.map((r,j)=>'<option value="'+j+'">第 '+(j+1)+' 轮 · '+r[0]+'</option>').reverse().join('')+'</select></label><span class="qtoward"><svg viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h15M11 2l5 5-5 5"/></svg>最新 · '+(group.latest?.[0]||'—')+'</span></div><span class="qsub">共 '+total+' 轮归档</span></div>'+
+ '<div class="qcharts">'+[0,1].map(n=>'<section class="qchart" aria-label="'+(n?'出库量趋势':'质量趋势')+'"><div class="qmetric"></div><div class="qgraph"></div></section>').join('')+
+ '<div class="qaxisrow" style="grid-template-columns:repeat('+(rows.length+1)+',minmax(0,1fr))">'+rows.map((r,j)=>'<div class="qperiod" data-track="'+(j+start)+'"><span>第'+(j+1+start)+'轮</span><small>'+r[0].slice(5)+'</small></div>').join('')+'<div class="qperiod qcurrent"><span>最新</span><small>'+(group.latest?.[0]?.slice(5)||'—')+'</small></div></div></div><div class="qsr" aria-live="polite"></div></div><div class="qtip" role="tooltip" id="qc-values" hidden></div>'
+ if(total>size)report.querySelector('.qinner').insertAdjacentHTML('beforeend','<div class="pager"><button data-step="1" '+(start===0?'disabled':'')+'>‹ 更早一组</button>第 '+(start+1)+'–'+end+' 轮 / 共 '+total+' 轮<button data-step="-1" '+(!page?'disabled':'')+'>更近一组 ›</button></div>')
+ summary()
+ paint()
+ watched=new ResizeObserver(paint);watched.observe(report.querySelector('.qcharts'))
+}
+report.addEventListener('pointerover',e=>{
+ const hit=e.target.closest('.qnode')
+ if(hit&&e.pointerType!=='touch')showCard(hit)
+},{signal:events.signal})
+report.addEventListener('pointerout',e=>{
+ if(e.pointerType!=='touch'&&e.target===inspected)clearCard()
+},{signal:events.signal})
+report.addEventListener('focusin',e=>{
+ if(e.target.matches('.qnode'))showCard(e.target)
+},{signal:events.signal})
+report.addEventListener('focusout',e=>{if(e.target===inspected)clearCard()},{signal:events.signal})
+root.addEventListener('pointerdown',e=>{
+ const target=e.target.closest('.qnode')
+ if(target)showCard(target)
+ else clearCard()
+},{signal:events.signal})
+report.addEventListener('change',e=>{if(e.target.tagName==='SELECT')choose(Number(e.target.value))},{signal:events.signal})
+
+report.addEventListener('click',e=>{
+ if(e.target.closest('[data-back]'))root.close()
+ if(e.target.dataset.step){page+=Number(e.target.dataset.step);render()}
+},{signal:events.signal})
+root.addEventListener('cancel',e=>{if(inspected){e.preventDefault();clearCard()}},{signal:events.signal})
+root.addEventListener('close',()=>{open=false;watched?.disconnect();events.abort();report.innerHTML=''}, {once:true})
+render()
+}
+render()
 </script></body></html>
